@@ -14,6 +14,8 @@ The mod has a command-based configuration system that allows server administrato
 
 **Note: If players attempt to craft blacklisted items, neither the blacklisted item nor the items used up in crafting it can be recovered, which will result in players losing the input items and not getting anything in return.**
 
+In order to prevent players from losing items in this manner, check out the [Restricted Crafting](https://modrinth.com/mod/restricted-crafting) mod, which lets server administrators disable the crafting of blacklisted items.
+
 Previous versions of this mod also require [the CompleteConfig mod](https://modrinth.com/mod/completeconfig/) to be installed in order for the configuration system to function properly. 
 
 (Make sure to install the version of CompleteConfig that corresponds to the version of the mod you ae using. The corresponding versions of CompleteConfig are mentioned in the "Dependencies" section of each version of this mod.)
