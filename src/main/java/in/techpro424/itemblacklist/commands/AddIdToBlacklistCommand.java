@@ -7,7 +7,7 @@ import in.techpro424.itemblacklist.config.Config;
 import in.techpro424.itemblacklist.mixin.CreativeModeTabsAccessor;
 import in.techpro424.itemblacklist.util.Id;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.world.item.Item;
 import net.minecraft.commands.Commands;
@@ -17,8 +17,8 @@ import net.minecraft.network.chat.Component;
 
 public class AddIdToBlacklistCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext access, CommandSelection environment) {
-        dispatcher.register(Commands.literal("addItemToBlacklist").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-        .then(Commands.argument("id", ItemArgument.item(access)).executes(AddIdToBlacklistCommand::run)
+        dispatcher.register(Commands.literal("addItemToBlacklist").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+        .then(Commands.argument("id", ItemArgument.item()).executes(AddIdToBlacklistCommand::run)
         ));
     }
 

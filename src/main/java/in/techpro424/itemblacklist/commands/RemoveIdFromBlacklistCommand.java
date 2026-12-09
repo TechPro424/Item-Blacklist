@@ -3,10 +3,11 @@ package in.techpro424.itemblacklist.commands;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 
+import in.techpro424.itemblacklist.ItemBlacklist;
 import in.techpro424.itemblacklist.config.Config;
 import in.techpro424.itemblacklist.mixin.CreativeModeTabsAccessor;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.server.permissions.Permissions;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,8 +17,9 @@ import net.minecraft.network.chat.Component;
 public class RemoveIdFromBlacklistCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext access, CommandSelection environment) {
 
-        dispatcher.register(Commands.literal("removeItemFromBlacklist").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
-        .then(Commands.argument("id", IdentifierArgument.id()).suggests(new BlacklistSuggestionsProvider()).executes(RemoveIdFromBlacklistCommand::run)
+        dispatcher.register(Commands.literal("removeItemFromBlacklist")
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+        .then(Commands.argument("id", IdentifierArgument.id()).suggests(ItemBlacklist.SUGGEST_BLACKLISTED_ITEMS).executes(RemoveIdFromBlacklistCommand::run)
         ));
     }
 
